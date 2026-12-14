@@ -1,0 +1,910 @@
+@charset "UTF-8";
+/*======== RESET CSS =========*/
+
+
+
+:root {
+    --primary-orange: #EA984E;
+    --primary-orange-hover: #d88338;
+    --dark-brown: #3B281E;
+    --text-gray: #7D746D;
+    --bg-cream: #FBF4EB;
+    --br-card: #FFFFFF;
+    --border-light: #EFE6DC;
+}
+
+/* = 1. 전체 PC 와이드 레이아웃 고정 & 클릭 시 주황색 잔상 제거 = */
+* {
+    -webkit-tap-highlight-color: transparent; /* 클릭 시 주황색 번쩍임 완벽 제거 */
+    outline: none;
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-width: 1140px;
+    margin: 0;
+    padding: 0;
+    background-color: #FBF4EB;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container,
+.hero .container,
+header .container {
+    width: 1140px;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.story-wide-container {
+    max-width: 1140px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr; /* 왼쪽 카드 영역 : 오른쪽 사진 비율 */
+    gap: 36px;
+    align-items: stretch;
+}
+
+.story-cards-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/*클릭 가능한 카드 디자인 & 세련된 호버 애니메이션 */
+.story-card-link {
+    display: block;
+    text-decoration: none;
+    background-color: #FFFFFF;
+    border-radius: 22px;
+    padding: 32px 36px;
+    border: 1px solid rgba(59, 40, 30, 0.08);
+    box-shadow: 0 8px 24px rgba(59, 40, 30, 0.04);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease,
+                background-color 0.35s ease;
+}
+
+/* 마우스를 올렸을 때(Hover) 부드럽게 떠오르며 샴페인 크림 톤으로 변하는 고급 애니메이션 */
+.story-card-link:hover {
+    transform: translateY(-6px);
+    background-color: #FFFDF9;
+    border-color: #C88A55;
+    box-shadow: 0 18px 38px rgba(59, 40, 30, 0.1);
+}
+
+/* 클릭하는 순간(Active) 주황색 대신 살짝 눌리는 탄성 효과 */
+.story-card-link:active {
+    transform: translateY(-2px) scale(0.992);
+    background-color: #F9EFE3;
+}
+
+.story-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.story-card-link .box-tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #C88A55;
+    background-color: #FBF4EB;
+    padding: 6px 14px;
+    border-radius: 50px;
+}
+
+/* 우측 상단 동그라미 화살표 아이콘 애니메이션 */
+.arrow-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #FBF4EB;
+    color: #3B281E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.story-card-link:hover .arrow-circle {
+    background-color: #3B281E; /* 투박한 주항색 대신 고급스러운 에스프레소 브라운 */
+    color: #FFFFFF;
+    transform: rotate(45deg);
+}
+
+.story-card-link h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #3B281E;
+    margin: 0 0 10px 0;
+}
+
+.story-card-link p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #6E584B;
+    margin: 0 0 18px 0;
+    word-break: keep-all;
+}
+
+.card-footer-tags span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5A4438;
+    background-color: #FBF4EB;
+    padding: 7px 14px;
+    border-radius: 10px;
+}
+
+.text-action {
+    font-size: 14px;
+    font-weight: 700;
+    color: #3B281E;
+    display: inline-block;
+    transition: transform 0.25s ease, color 2.5s ease;
+}
+
+.story-card-link:hover .text-action {
+    color: #C88A55;
+    transform: translateX(6px);
+}
+
+/* = 3. 오른쪽 대형 사진 액자 스타일 = */
+.story-photo-col {
+    display: flex;
+}
+
+.story-photo-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 16px 36px rgba(59, 40, 30, 0.1);
+}
+
+.story-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.story-photo-frame:hover img {
+    transform: scale(1.04); /* 사진에 마우스를 올리면 부드럽게 줌인 */
+}
+
+/*Buttons*/
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--primary-orange);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 50px;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-orange-hover);
+    transform: translateY(-2px);
+}
+
+/* Header */
+.header {
+    background-color: #FFFFFF;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 1140px;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dark-brown);
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--primary-orange);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark-brown);
+    transition: color 0.2s;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: var(--primary-orange);
+}
+
+.nav-actions i {
+    font-size: 11px;
+    margin-left: 3px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-brown);
+}
+
+.cart-btn .badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background-color: var(--primary-orange);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 600;
+    width:18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hero Section */
+.hero {
+    background-color: var(--bg-cream);
+    padding: 80px 0 90px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 왼쪽 텍스트 영역이 가로로 넉넉하게 펼쳐지도록 비율 조정 */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr auto 1fr; /* 왼쪽 글씨 양역을 더 넓게 확보 */
+    align-items: center;
+    gap:40px;
+}
+
+/* 서브 타이틀(Get 80% discount) 자간을 넓혀 세련되게 */
+.hero-content .subtitle {
+    color: var(--primary-orange);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 2.5px;               /* 글자 사이 간격을 넓혀 고급스럽게 */
+    text-transform: uppercase;           /* 대문자로 깔끔하게 정리 */
+    margin-bottom: 14px;
+}
+
+/* 메인 타이틀(Fresh Bakery Foods.) 가로 확장 및 우아한 폰트 적용 */
+.hero-content h1 {
+    font-family: 'Cormorant Garamond', serif; /* 가로 폭이 넓고 우아한 명품 감성 세리프체 */ 
+    font-size: 68px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: 1px;                     /* 자간을 살짝 넓혀 가로로 시원하게 퍼지는 느낌 */
+    color: var(--dark-brown);
+    margin-bottom: 32px;
+    white-space: nowrap;                     /* 글씨가 억지로 줄바꿈되지 않고 가로로 쭉 뻗게 고정 */
+}
+
+.basket-circle {
+    background: radial-gradient(circle, #f3e4d0 0%, transparent 70%);
+    border-radius: 50%;
+    padding: 50px;
+    text-align: center;
+}
+
+.basket-circle .emoji-art {
+    font-size: 13px;
+    color: var(--text-gray);
+    margin-top: 10px;
+}
+
+/* = 중간 프랑스 전통 간식 & 베이킹 스튜디오 2단 박스 = */
+.story-section {
+    background-color: #FBF4EB;
+    padding: 60ox 24px;
+}
+
+.story-grid {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 좌우 2개 박스 나랑히 배치 */
+    gap: 28px;
+}
+
+.story-box {
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: 0 10px 28px rgba(59, 40, 30, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(234, 152, 78, 0.15);
+    transition: transform 0.25s ease;
+}
+
+.story-box:hover {
+    transform: translateY(-4px);
+}
+
+/* 박스 2 이동 버튼 (알약 스타일) */
+.studio-btn:hover {
+    background-color: #d88338;
+    transform: translateY(-2px);
+}
+
+/*화면이 좁아질 때 1열로 자동 정렬 */
+@media (max-width: 768px) {
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Categories Section */
+.categories {
+    padding: 75px 0;
+    background-color: #FFFFFF;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 가로 2열 */
+    grid-template-rows: repeat(3, 1fr); /* 세로 3행 */
+    gap: 30px;
+    text-align: center;
+}
+
+.category-item {
+    cursor: pointer;
+    transition: tranform 0.25s ease;
+}
+
+.category-item:hover {
+    transform: translateY(-6px);
+}
+
+.circle-thumb {
+    width: 165px;
+    height: 165px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-light);
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 68px;
+    box-shadow: 0 10px 25px rgba(59, 40, 30, 0.04);
+}
+
+.category-item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark-brown);
+}
+
+/* Feature Bar */
+.features-bar {
+    background-color: var(--primary-orange);
+    padding: 45px 0;
+    color: #FFFFFF;
+}
+
+.features-grid {
+    display: flex;
+    align-items: center;
+    gap:18px;
+}
+
+.feature-icon {
+    min-width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    color: var(--primary-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.feature-text h4 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.feature-text p {
+    font-size: 13px;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+/* Products Section */
+.products-section {
+    background-color: #FDF9F4;
+    padding: 85px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.pill-tag {
+    display: inline-block;
+    background-color: #F4E6D6;
+    color: var(--primary-orange);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.section-header h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--dark-brown);
+}
+
+/* = 상품 그리드 및 카드 사진 크기 완벽 교정 = */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 가로 2열 */
+    grid-template-rows: repeat(3, 1fr);    /* 세로 3행 */
+    gap: 28px;
+    max-width: 780px;                      /* 2열 배치가 화면에서 너무 넓어지지 않게 중앙 정렬 */
+    margin: 0 auto;
+}
+
+/* = 상품 카드(product-card) 안의 사진 크기 및 글씨 위치 강제 고정 = */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: #FFFFFF;
+    padding: 24px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(59, 40, 30, 0.05);
+    height: auto;                             /* 텅 빈 위아래 여백 제거 */
+    min-height: unset;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(59, 40, 30, 0.08);
+}
+
+/* 사진이 들어가는 액자 크기 고정 */
+.product-img {
+    width: 180px;
+    height: 135px;
+    margin: 0 auto 16px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* 사진 프레임과 이미지 크기를 카드에 꽉 차게 확대 */
+.product-card .product-img {
+    width: 100%;
+    max-width: 280px;
+    height: 195px;
+    margin: 0 auto 18px auto;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.product-card .product-img img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;              /* 찌그러짐 없이 프레임에 꽉 채움 */
+    border-radius: 14px;
+    display: block;
+    margin: 0;
+}
+
+/* 제품명 + 설명 + 가격 크기 및 간격 정리 */
+.product-card h3 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #3B281E;
+    margin: 0 0 8px 0;
+}
+
+.product-card .desc {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #7A6558;
+    margin: 0 0 14px 0;
+    word-break: keep-all;
+}
+
+.product-card .price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #EA984E;
+    margin: 0;
+}
+
+.product-card .price span {
+    color: #B4ABA4;
+    text-decoration: line-through;
+    font-weight: 400;
+    margin-left:6px;
+}
+
+/* Promo Banner Section */
+/* == 프로모션 섹션 강제 정렬 및 스타일 고정 == */
+.promo-section {
+    background-color: #FBF4EB;
+    padding: 85px 40px;
+    width: 100%;                  
+}
+
+.promo-grid {
+    max-width: 960px;                    
+    margin: 0 auto;
+    display: flex;       
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+/* 왼쪽 글씨와 80% Off 원형 아이콘 배치 */
+.promo-image {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Shop Now 주황색 알약 버튼 강제 복구 */
+.promo-content .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #EA984E;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+/* 글씨 쪽 위에 배치되는 주황색 동그라미 80% Off 아이콘 */
+.promo-content .discount-badge {
+    position: relative;
+    top: 0px;
+    left: 0px;
+    width: 76px;
+    height: 76px;
+    background-color: #EA984E;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    font-weight: 1.2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: rotate(-12deg);
+    box-shadow: 0 8px 20px rgba(234, 152, 78, 0.4);
+    z-index: 18;
+}
+
+/* 오른쪽 글씨 영역 화면 안쪽 배치 */
+.promo-content {
+    position: relative;
+    flex: 1;
+    text-align: left;
+    padding-left: 20px;
+}
+
+.promo-content .subtitle {
+    color: #EA984E;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.promo-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.18;
+    color: #3B281E;
+    margin-bottom: 28px;
+}
+
+.promo-content h2 span {
+    color: #EA984E;
+}
+
+/* Shop Now 버튼 알약 모양 복구 */
+.promo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #EA984E;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(234, 152, 78, 0.3);
+}
+
+/* Scroll Top Button */
+.scroll-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--primary-orange);
+    color: #FFFFFF;
+    border: 2px solid var(--dark-brown);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Bakery Custom Footer (PC 1140px 와이드 버전) ===== */
+.site-footer {
+  display: block;
+  width: 100%;
+  background-color: #3B281E; /* 깊이감 있는 에스프레소 브라운 */
+  color: #F5EBE0;
+  padding: 72px 0 36px 0;
+  margin-top: 60px;
+  border-top: 4px solid #EA984E;
+}
+
+.footer-container {
+  width: 1140px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1.2fr 1.2fr;
+  gap: 44px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(245, 235, 224, 0.14);
+}
+
+/* 브랜드 로고 & 설명 */
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.footer-logo span {
+  color: #EA984E;
+}
+
+.footer-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #D5C6B8;
+  margin: 0 0 22px 0;
+  word-break: keep-all;
+}
+
+/* SNS 원형 버튼 */
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-links a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #F5EBE0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 15px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.social-links a:hover {
+  background-color: #EA984E;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+}
+
+/* 각 컬럼 제목 */
+.footer-col h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 20px 0;
+}
+
+/* 링크 & 매장 정보 리스트 */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-col ul li,
+.footer-col ul li a {
+  font-size: 14px;
+  color: #D5C6B8;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #EA984E;
+}
+
+.info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.info-list li i {
+  color: #EA984E;
+  margin-top: 3px;
+}
+
+/* 뉴스레터 입력창 */
+.newsletter-col p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #D5C6B8;
+  margin: 0 0 16px 0;
+  word-break: keep-all;
+}
+
+.newsletter-form {
+  display: flex;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  padding: 5px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  padding: 8px 16px;
+}
+
+.newsletter-form input::placeholder {
+  color: #B4A394;
+}
+
+.newsletter-form button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background-color: #EA984E;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease;
+}
+
+.newsletter-form button:hover {
+  background-color: #d88338;
+}
+
+/* 하단 저작권 영역 */
+.footer-bottom {
+  padding-top: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #A89687;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-legal a {
+  color: #A89687;
+  text-decoration: none;
+}
+
+.footer-legal a:hover {
+  color: #EA984E;
+}
