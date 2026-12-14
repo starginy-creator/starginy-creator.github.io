@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200" />
+  <title>보르도 정통 까눌레 | JainEry Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style1-1.css" />
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header>
+    <div class="wrap nav-bar">
+      <a href="1.html" class="logo">22561118<span>최정인</span></a>
+      <a href="1.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> 메인 스토어로 돌아가기
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 까눌레 상세 주문 영역 -->
+    <section class="product-detail-section">
+      <div class="gallery-box">
+        <div class="main-photo">
+          <img src="까눌레사진1.jpg" alt="보르도 정통 까눌레" />
+        </div>
+      </div>
+
+      <div class="detail-info">
+        <div class="badge-row">
+          <span class="pill-badge">SIGNATURE</span>
+          <span class="pill-badge">BORDEAUX RECIPE</span>
+        </div>
+        <h1>보르도 정통 까눌레</h1>
+        <p class="en-sub">Canelé de Bordeaux — Crisp Caramelized Crust & Custard Heart</p>
+
+        <div class="price-box">
+          <span class="price-now">$2.00 USD</span>
+          <span class="price-old">$2.50 USD</span>
+        </div>
+
+        <p class="detail-desc">
+          프랑스 보르도 지방의 전통 방식 그대로 구리 틀에 밀랍을 입혀 구워냈습니다.
+          한 입 베어 물면 캐러멜라이징된 진한 껍질이 바삭하게 부서지고, 
+          뒤이어 마다가스카르산 천연 바닐라 빈과 다크 럼이 어우러진 촉촉한 커스터드 속살이 입안 가득 퍼집니다.
+        </p>
+
+        <!-- 맛 선택 -->
+        <div class="option-group">
+          <span class="option-label">플레이버 선택</span>
+          <div class="flavor-btns">
+            <button type="button" class="flavor-btn active" onclick="selectFlavor(this)">클래식 바닐라 럼</button>
+            <button type="button" class="flavor-btn" onclick="selectFlavor(this)">얼그레이 가나슈</button>
+            <button type="button" class="flavor-btn" onclick="selectFlavor(this)">제주 말차</button>
+          </div>
+        </div>
+
+        <!-- 수량 조절 & 장바구니 담기 -->
+        <div class="order-controls">
+          <div class="qty-box">
+            <button type="button" onclick="changeQty(-1)">−</button>
+            <span id="qty">1</span>
+            <button type="button" onclick="changeQty(1)">+</button>
+          </div>
+          <button type="button" class="order-btn" onclick="alert('장바구니에 까눌레가 담겼습니다!')">
+            장바구니에 담기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 까눌레 제작 비결 3가지 -->
+    <section class="craft-section">
+      <div class="section-title">
+        <span>ARTISAN PROCESS</span>
+        <h2>완벽한 겉바속촉을 위한 3가지 원칙</h2>
+      </div>
+
+      <div class="craft-grid">
+        <div class="craft-card">
+          <div class="craft-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+          <h3>48시간 저온 숙성 반죽</h3>
+          <p>반죽 직후 바로 굽지 않고 48시간 동안 저온에서 천천히 숙성시켜, 속살의 쫀득한 탄력과 깊은 바닐라 풍미를 극대화합니다.</p>
+        </div>
+
+        <div class="craft-card">
+          <div class="craft-icon"><i class="fa-solid fa-fire-burner"></i></div>
+          <h3>전통 동(Copper) 몰드 베이킹</h3>
+          <p>열전도율이 뛰어난 프랑스산 전통 구리 틀을 사용해 겉면은 짙은 마호가니 빛깔로 바삭하게, 속은 촉촉하게 구워냅니다.</p>
+        </div>
+
+        <div class="craft-card">
+          <div class="craft-icon"><i class="fa-solid fa-seedling"></i></div>
+          <h3>마다가스카르 바닐라 & 럼</h3>
+          <p>인공 향료 없이 통 바닐라 빈을 직접 긁어 넣고 고급 다크 럼과 프랑스 고메 버터를 배합해 우아한 여운을 남깁니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 페어링 & 보관 가이드 -->
+    <section class="pairing-banner">
+      <div>
+        <h3>더 맛있게 즐기는 페어링 팁</h3>
+        <p>당일 갓 구운 까눌레는 실온에서 가장 바삭하며, 냉동 보관 시 에어프라이어 180도에서 5분간 데워 드시면 갓 구운 식감이 살아납니다.</p>
+      </div>
+      <div class="pairing-tags">
+        <span>☕ 진한 에스프레소</span>
+        <span>🍵 따뜻한 홍차</span>
+        <span>🍷 스위트 화이트 와인</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © 2026 JainEry Bakery. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    function selectFlavor(btn) {
+      document.querySelectorAll('.flavor-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function changeQty(diff) {
+      const qtyEl = document.getElementById('qty');
+      let current = parseInt(qtyEl.textContent, 10) + diff;
+      if (current < 1) current = 1;
+      qtyEl.textContent = current;
+    }
+  </script>
+ </body>
+</html>
