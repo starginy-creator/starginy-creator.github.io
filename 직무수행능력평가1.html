@@ -1,10 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>test1</title>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="veiwport" content="width=device-width, initial-scale=1.0" />
+    <title>Fresh Bakery Foods</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Font Awesome Icons -->
+    <link rel="stlyesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /> 
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
 
-</body>
-</html>
+    <!-- Header & Navigation -->
+      <header class="header">
+        <div class="container nav-container">
+          <a href="#" class="logo">최정인<span>22561118</span></a>
+          
+          <nav class="nav-links">
+            <a href="#" class="active">HOME</a>
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#blogs">Blogs</a>
+            <a href="#pages">Pages <i class="fa-solid fa-chevron-down"></i></a>
+            <a href="#contact">Contact</a>
+          </nav>
+
+          <div class="nav-actions">
+            <a href="#cart" class="cart-btn" aria-label="Cart">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span class="badge">0</span>
+            </a>
+            <a href="#reservation" class="btn-primary">Book Reservation</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero Section -->
+       <section class="hero">
+         <div class="container hero-grid">
+           <div class="hero-content">
+             <p class="subtitle">Get 80% discount</p>
+             <h1>Fresh Bakery<br />Foods.</h1>
+             <a href="#products" class="btn-primary">
+               Shop Now <i class="fa-solid fa-arrow-right"></i>
+             </a>
+           </div>
+
+           <!-- 중앙 세로 물결 장식선 -->
+           <div class="hero-wave" aria-hidden="true">
+             <svg width="24" height="220" viewBox="0 0 24 220" fill="none">
+               <path d="M12 0C22 25 2 50 12 75C22 100 2 125 12 150 22 175 2 200 12 220" stroke="E2D3BE" stroke-width="2" stroke-dasharray="4 4"/>
+             </svg>
+           </div>
+
+           <div class="hero-image">
+              <img src="프랑스베이커리.jpg" alt="Fresh Bakery Basket" class="hero-img-file" />
+               </div>
+             </div>
+           </div>
+         </div>
+       </section>
+
+      <!-- Category Circles Section -->
+      <!-- PC 와이드 버전: 왼쪽 소개 카드 2개 + 오른쪽 베이커리 사진 -->
+      <!-- 중간 소개 섹션: 박스 1(프랑스 전통 간식 설명) + 박스 2(직접 만드는 곳 이동) -->
+      <section class="story-section">
+        <div class="story-wide-container">
+
+          <!-- 왼쪽 영역: 박스 1 & 박스 2 -->
+          <div class="story-cards-col">
+            <!-- 박스 1: 프랑스 전통 간식 -->
+            <a href="2.html" class="story-card-link">
+              <div class="story-card-header">
+                <span class="box-tag">FRENCH TRADITION</span>
+                <span class="arrow-circle"><i class="fa-solid fa-arrow-up-right"></i></span>
+              <div>
+              <h3>프랑스 전통 구움과자</h3>
+              <p>
+                프랑스의 오랜 제과 전통을 담은 까눌레와 마들렌, 휘낭시에는
+                엄선된 고메 버터와 천연 바닐라 빈을 사용해 매일 아침 구워냅니다.
+                겉은 바삭하고 속은 촉촉한 정통 프랜치 디저트의 깊은 풍미를 경험해 보세요.
+              </p>
+              <div class="card-footer-tags">
+                <span>🥐 정통 레시피</span>
+                <span>🧈 100% 고메 버터</span>
+              </div>
+            </a>
+
+            <!-- 박스 2: 제품을 직접 만드는 곳 이동 -->
+            <a href="3.html" class="story-car-link studio-card">
+              <div class="story-card-header">
+                <span class="box-tag">BAKING STUDIO</span>
+                <span class="arrow-circle"><i class="fa-solid fa-arrow-up-right"></i></span>
+              </div>
+              <h3>나만의 디저트 직접 만들기</h3>
+              <p>
+                파티시에와 함께 프랑스 전통 구움과자를 직접 반죽하고 구워보는
+                원데이 베이킹 스튜디오입니다. 초보자도 쉽고 즐겁게 나만의 디저트를
+                완성할 수 있습니다.
+              </p>
+              <span class="text-action">만드는 곳으로 이동하기 ></span>
+            </a>
+          </div>
+
+          <!-- 오른쪽 영역: 감성 베이커리 사진 추가-->
+          <div class="story-photo-col">
+            <div class="story-photo-frame">
+              <img src="images/bakery-table.jpg" alt="프랑스 전통 구움과자 테이블" />
+              <div class="photo-caption">
+                <strong>Handcrafted Daily</strong>
+                <span>매일 아침 오븐에서 갓 구워낸 정통 프렌치 디저트</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Special Bakery Products Section -->
+      <section id="products" class="products-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="pill-tag">LATEST PRODUCTS</span>
+            <h2>Special Bakery Products</h2>
+          </div>
+
+          <div class="product-grid">
+            <!-- 1. 까눌레 -->
+            <div class="product-card">
+              <div class="product-img">
+                <img src="까눌레사진1.jpg" alt="까눌레" />
+              </div>
+              <h3>까눌레</h3>
+              <p class="desc">겉은 바삭하고 속은 촉촉한 바닐라 럼 풍미의 프랑스 구움과자</p>
+              <p class="price">$2.00 USD <span>$2.50 USD</span></p>
+            </div>
+
+            <!-- 2. 티그레 -->
+            <div class="product-card">
+              <div class="product-img">
+                <img src="티그레사진1.jpg" alt="티그레" />
+              </div>
+              <h3>티그레</h3>
+              <p class="desc">초코칩이 콕콕 박힌 구움과자 가운데 진한 가나슈를 채운 디저트</p>
+              <p class="price">$2.50 USD <span>$3.00 USD</span></p>
+            </div>
+
+            <!-- 3. 마들렌 -->
+            <div class="product-card">
+              <div class="product-img">
+                 <img src="마들렌사진1.jpg" alt="마들렌" />
+              </div>
+              <h3>마들렌</h3>
+              <p class="desc">고소한 버터와 상큼한 레몬 제스트가 어우러진 부드러운 구움과자</p> 
+              <p class="price">$2.00 USD <span>$2.50 USD</span></p>
+            </div>
+
+            <!-- 4. 휘낭시에 -->
+            <div class="product-card">
+              <div class="product-img">
+                <img src="휘낭시에사진1.jpg" alt="휘낭시에" />
+              </div>
+              <h3>휘낭시에</h3>
+              <p class="desc">태운 버터의 깊은 풍미와 아몬드 가루의 고소함이 가득한 디저트</p>
+              <p class="price">$10.00 USD <span>$12.00 USD</span></p>
+            </div>
+
+            <!-- 5. 크랑떼 -->
+            <div class="product-card">
+              <div class="product-img">
+                <img src="크랑떼사진1.jpg" alt="크랑떼" />
+                </div>
+              <h3>크랑떼</h3>
+              <p class="desc">겹겹이 살아있는 바삭한 페이스트리 식감의 시그니처 디저트</p>
+              <p class="price">$1.25 USD <span>$1.50 USD</span></p>
+            </div>
+
+            <!-- 6. 머랭 -->
+            <div class="product-card">
+              <div class="product-img">
+                <img src="머랭사진1.jpg" alt="머랭" />
+                </div>
+              <h3>머랭</h3>
+              <p class="desc">입안에서 눈처럼 사르르 녹아내리는 달콤하고 가벼운 머랭 쿠키</p>
+              <p class="price">$2.50 USD <span>$4.00 USD</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Promo Banner Section (왼쪽: 80% Off 원형 아이콘 / 오른쪽: 사진) -->
+      <section class="promo-section">
+        <div class="container promo-grid">
+          <!-- 1. 왼쪽 80% Off 원형 아이콘 + 글씨 영역 -->
+          <div class="promo-content">
+            <div class="discount-badge">80%<br />Off</div>
+            <p class="subtitle">Offer For Customer.</p>
+            <h2>All Products <span>80%</span><br />Discount.</h2>
+            <a href="#products" class="btn-primary">
+              Shop Now <i class="fa-solid fa-arrow-right"></i>
+           </a>
+          </div>
+          
+          <!-- 2. 오른쪽 실제 사진 영역 -->
+          <div class="promo-image">
+            <img src="빵사진.jpg" alt="Artisan Sourdough Bread" class="promo-photo" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Scroll-to-Top Button -->
+      <button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+
+      <script>
+        // 맨 위로 스크롤 버튼 기능
+        document.getElementryById("scrollTopBtn").addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      </script>
+      <!-- Bakery Footer -->
+      <footer class="site-footer">
+        <div class="site-footer"></div>
+      </footer>
+    </body>
+    </html>
